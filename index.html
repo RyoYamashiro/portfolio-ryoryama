@@ -9,13 +9,14 @@
 <meta property="og:description" content="料金や営業時間を自分で更新できる、ヘッドレスCMS対応のホームページ。">
 <meta property="og:type" content="website">
 <link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="assets/site-base.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="portfolio.css?v=2">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Ryo Yamashiro","jobTitle":"Full-Stack Engineer","knowsAbout":["Next.js","microCMS","Laravel","WordPress"]}}
 </script>
-<script defer src="portfolio.js"></script>
-<script src="https://cdn.tailwindcss.com"></script>
+<script defer src="portfolio.js?v=2"></script>
+
 </head>
 <body class="bg-[#F7F5F2] text-slate-800">
 
@@ -78,7 +79,7 @@
       </span>
     </a>
   </div>
-  <button id="fab-btn"
+  <button id="fab-btn" aria-controls="fab-menu"
     class="hamburger w-12 h-12 rounded-full bg-slate-800 shadow-lg flex flex-col items-center justify-center gap-[4px]"
     aria-label="メニュー" aria-expanded="false">
     <span class="bar bar-top    block w-5 h-[1.5px] bg-white rounded"></span>
@@ -245,7 +246,7 @@
 </section>
 <section id="templates">
 <b>Next.js × microCMS</b>
-<h2>業種別ホームページテンプレート</h2>
+<h2>業種別<span>ホームページテンプレート</span></h2>
 <h3>パーソナルジム向け</h3>
 <p>コース料金やトレーナー紹介を更新できます。画像を選ぶとPCとスマホの表示を比較できます。</p>
 <div class="samples">
@@ -264,15 +265,15 @@
 <div><h3>運用代行 <small>任意</small></h3><p>月額 <strong>10,000</strong> 円</p></div>
 </div>
 <figure class="annual">
-<figcaption>初年度の合計</figcaption>
-<div>自分で更新する場合 <strong>30,000円</strong></div>
-<div class="track" aria-hidden="true"><i></i></div>
-<div>運用を12か月任せる場合 <strong>150,000円</strong></div>
-<div class="track managed" aria-hidden="true"><i></i></div>
-<p>購入費 30,000円 ＋ 運用代行 10,000円 × 12か月</p>
+  <figcaption>初年度の合計</figcaption>
+  <div class="annual-row">自分で更新する場合 <strong>30,000<span>円</span></strong></div>
+  <div class="track"><span>購入費</span></div>
+  <div class="annual-row">運用を任せる場合 <strong>150,000<span>円</span></strong></div>
+  <div class="track"><span>購入費</span><span>運用代行費 120,000円</span></div>
+  <p>運用代行費は月額10,000円 × 12か月分です。</p>
 </figure>
 </div>
-<p class="cost-note">初年度の合計は購入費と運用代行費のみです。サーバー・ドメイン・CMSの利用料は含みません。初期設定や公開作業は別途ご相談ください。</p>
+<p class="cost-note">サーバー・ドメイン・CMSの利用料は含みません。初期設定や公開作業は別途ご相談ください。</p>
 <div class="actions"><a class="purchase" href="#contact" data-topic="テンプレート購入・導入代行">購入・導入について相談する</a><a class="link" href="lp.html">条件付き5万円の制作プランを見る</a></div>
 </section>
 <section id="migration">
