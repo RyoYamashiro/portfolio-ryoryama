@@ -28,3 +28,12 @@ document.querySelectorAll('[data-topic]').forEach(link => {
     syncChoice()
   }
 })
+
+const orbit = document.querySelector('main svg')
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)')
+function syncOrbit() {
+  if (reducedMotion.matches) orbit.pauseAnimations()
+  else orbit.unpauseAnimations()
+}
+reducedMotion.addEventListener('change', syncOrbit)
+syncOrbit()

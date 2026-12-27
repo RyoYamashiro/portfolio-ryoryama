@@ -51,7 +51,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  padding: 0.75rem 0;
+  padding: 0.625rem 0;
   border-bottom: 1px solid #f1f5f9;
 }
 .check-item:last-child { border-bottom: none; }
@@ -72,7 +72,7 @@
 .sample span{margin-top:10px;font-size:13px;color:#475569}
 .sample b{font-size:16px;color:#1e293b}
 .sample:hover span,.offer-links a:last-child{text-decoration:underline;text-underline-offset:4px}
-.offers{grid-template-columns:1fr 1fr;padding:24px 0;margin:24px 0;border-block:1px solid #deddd9}
+.offers{grid-template-columns:1fr 1fr;padding:16px 0;margin:18px 0;border-block:1px solid #deddd9}
 .offers>div+div{border-left:1px solid #deddd9;padding-left:9%}
 .offers h3{font-size:16px;font-weight:600}
 .offers small,.offers span{font-size:13px;font-weight:400;color:#475569}
@@ -85,7 +85,7 @@
 #sample-view>div{position:sticky;top:-20px;background:white;padding:10px 0}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:700px){
-  .samples,.offers,#sample-view figure{grid-template-columns:100%;gap:14px}
+  .samples,.offers,#sample-view figure{grid-template-columns:100%;gap:12px}
   .sample{display:grid;grid-template-columns:53% auto;gap:16px;text-align:left}
   .sample span,.sample b{display:block;margin:0}
   .offers{padding:16px 0}
