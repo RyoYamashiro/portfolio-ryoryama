@@ -31,13 +31,13 @@
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
    ファーストビュー
 ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-<section class="relative min-h-screen flex items-center bg-[#F7F5F2] overflow-hidden pt-16">
+<section class="relative flex items-center bg-[#F7F5F2] overflow-hidden pt-16">
 
   <!-- 右側装飾：軌道SVG（ポートフォリオ踏襲・小さめ） -->
-  <div class="absolute inset-0 pointer-events-none select-none">
+  <div class="hidden lg:block absolute inset-0 pointer-events-none select-none">
     <svg
       class="absolute"
-      style="top:50%; right:-180px; transform:translateY(-50%); width:560px; height:560px; opacity:0.55;"
+      style="top:50%; right:4%; transform:translateY(-50%); width:42vw; max-width:560px; height:auto; opacity:0.55;"
       viewBox="0 0 620 620" fill="none" xmlns="http://www.w3.org/2000/svg"
     >
       <defs>
@@ -88,10 +88,10 @@
     </p>
   </div>
 
-  <div class="relative z-10 max-w-5xl mx-auto w-full px-6 py-24 md:py-0">
+  <div class="relative z-10 max-w-5xl mx-auto w-full px-6 pt-10 md:pt-16 pb-7 md:pb-10">
     <div class="max-w-lg">
       <p class="section-label mb-6 fade-up fade-up-1">Simple Homepage Plan</p>
-      <h1 class="text-3xl md:text-4xl lg:text-5xl font-semibold leading-snug mb-6 text-slate-800 fade-up fade-up-2">
+      <h1 class="text-[min(8.6vw,30px)] md:text-4xl lg:text-5xl font-semibold leading-snug mb-6 text-slate-800 fade-up fade-up-2">
         シンプルで見やすい<br />
         ホームページを<br />
         <span class="relative inline-block">
@@ -101,7 +101,7 @@
       </h1>
       <p class="text-sm text-slate-600 mb-3">通常15万円（税込）〜／条件付き5万円（税込）</p>
       <p class="text-xs text-slate-500 leading-relaxed mb-6">※制作したサイトのレイアウト・共通コード・CMSの仕組みを、今後HeadlessCMSのテンプレートとして他社向けの制作・販売にも再利用することにご了承いただける場合の料金です。店名・ロゴ・写真・文章・顧客情報など、お客様固有の素材や情報は再利用しません。再利用の範囲は契約前にご説明します。</p>
-      <p class="text-sm md:text-base text-slate-500 leading-loose mb-10 fade-up fade-up-3">
+      <p class="text-sm md:text-base text-slate-500 leading-loose mb-5 fade-up fade-up-3">
         名刺代わりのサイトや、<br class="hidden sm:block"/>
         とりあえず公開したい方におすすめです。
       </p>
@@ -116,8 +116,8 @@
   </div>
 </section>
 
-<section id="examples" class="max-w-5xl mx-auto px-6 py-14 scroll-mt-16">
-  <h2 class="text-2xl font-semibold mb-3">既存のホームページテンプレート</h2>
+<section id="examples" class="max-w-5xl mx-auto px-6 pt-7 pb-10 md:pb-14 border-t border-slate-200 scroll-mt-16">
+  <h2 class="text-2xl font-semibold mb-3">既存のテンプレート一覧</h2>
   <p class="text-sm text-slate-600 leading-relaxed">パーソナルジム向けに3種類のデザインをご用意しています。上記の5万円の制作プランとは別に、テンプレート単体でも購入できます。</p>
   <p class="mt-4 text-sm leading-loose">予定価格はテンプレート購入が<strong>30,000円</strong>、運用代行をご希望の場合は追加で<strong>月額10,000円</strong>です。</p>
   <a href="index.html#templates" class="block mt-6 hover:opacity-80 transition">
@@ -133,10 +133,10 @@
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
    ホームページを作るメリット
 ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-<section class="py-24 bg-white">
+<section class="py-10 md:py-14 bg-white">
   <div class="max-w-5xl mx-auto px-6">
 
-    <div class="reveal mb-14">
+    <div class="reveal mb-7 md:mb-9">
       <p class="section-label mb-3">Merit</p>
       <h2 class="text-2xl md:text-3xl font-semibold text-slate-800 leading-snug">
         ホームページがあると、<br/>何が変わるのか。
@@ -180,10 +180,10 @@
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
    こんな使い方ができます
 ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-<section class="py-24 bg-[#F7F5F2]">
+<section class="py-10 md:py-14 bg-[#F7F5F2]">
   <div class="max-w-5xl mx-auto px-6">
 
-    <div class="reveal mb-14">
+    <div class="reveal mb-7 md:mb-9">
       <p class="section-label mb-3">Use Cases</p>
       <h2 class="text-2xl md:text-3xl font-semibold text-slate-800 leading-snug">
         こんな使い方ができます。
@@ -234,9 +234,9 @@
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
    サービス内容 + こんな方に
 ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-<section class="py-24 bg-white">
+<section class="py-10 md:py-14 bg-white">
   <div class="max-w-5xl mx-auto px-6">
-    <div class="grid md:grid-cols-2 gap-12">
+    <div class="grid md:grid-cols-2 gap-8">
 
       <!-- サービス内容 -->
       <div class="reveal">
@@ -309,16 +309,16 @@
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
    料金
 ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-<section class="py-24 bg-slate-900">
+<section class="py-10 md:py-14 bg-slate-900">
   <div class="max-w-5xl mx-auto px-6 text-center">
 
     <div class="reveal">
       <p class="section-label mb-3" style="color: rgba(148,163,184,0.7);">Price</p>
-      <h2 class="text-2xl md:text-3xl font-semibold text-white mb-14">料金</h2>
+      <h2 class="text-2xl md:text-3xl font-semibold text-white mb-7 md:mb-9">料金</h2>
     </div>
 
     <!-- 価格カード -->
-    <div class="reveal max-w-sm mx-auto bg-white rounded-3xl p-10 mb-10">
+    <div class="reveal max-w-xl mx-auto bg-white rounded-3xl p-6 md:p-8 mb-6">
       <p class="text-xs text-slate-400 tracking-widest mono mb-4">SIMPLE PLAN</p>
       <div class="price-num flex items-baseline justify-center gap-1 mb-2">
         <span class="text-5xl md:text-6xl font-bold text-slate-800 tracking-tight">50,000</span>
@@ -366,10 +366,10 @@
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
    価格を抑えられる理由
 ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-<section class="py-24 bg-[#F7F5F2]">
+<section class="py-10 md:py-14 bg-[#F7F5F2]">
   <div class="max-w-5xl mx-auto px-6">
 
-    <div class="reveal mb-12">
+    <div class="reveal mb-7">
       <p class="section-label mb-3">Why So Affordable</p>
       <h2 class="text-2xl md:text-3xl font-semibold text-slate-800">価格を抑えられる理由</h2>
     </div>
@@ -398,10 +398,10 @@
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
    納期・制作の流れ
 ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-<section class="py-24 bg-white">
+<section class="py-10 md:py-14 bg-white">
   <div class="max-w-5xl mx-auto px-6">
 
-    <div class="grid md:grid-cols-2 gap-16">
+    <div class="grid md:grid-cols-2 gap-8">
 
       <!-- 納期 -->
       <div class="reveal">
@@ -456,10 +456,10 @@
 <!-- ━━━━━━━━━━━━━━━━━━━━━━━━━━
    お問い合わせ
 ━━━━━━━━━━━━━━━━━━━━━━━━━━ -->
-<section id="contact" class="py-24 bg-[#F7F5F2]">
+<section id="contact" class="py-10 md:py-14 bg-[#F7F5F2]">
   <div class="max-w-2xl mx-auto px-6">
 
-    <div class="reveal text-center mb-12">
+    <div class="reveal text-center mb-7">
       <p class="section-label mb-3">Contact</p>
       <h2 class="text-2xl md:text-3xl font-semibold text-slate-800 mb-3">まずはお気軽にご相談ください</h2>
       <p class="text-sm text-slate-500 leading-loose">
