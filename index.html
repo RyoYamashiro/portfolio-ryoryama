@@ -11,11 +11,11 @@
 <link rel="icon" href="favicon.svg">
 <link rel="stylesheet" href="assets/site-base.css">
 <link rel="stylesheet" href="style.css">
-<link rel="stylesheet" href="portfolio.css?v=2">
+<link rel="stylesheet" href="portfolio.css?v=3">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"ProfilePage","mainEntity":{"@type":"Person","name":"Ryo Yamashiro","jobTitle":"Full-Stack Engineer","knowsAbout":["Next.js","microCMS","Laravel","WordPress"]}}
 </script>
-<script defer src="portfolio.js?v=2"></script>
+<script defer src="portfolio.js?v=3"></script>
 
 </head>
 <body class="bg-[#F7F5F2] text-slate-800">
@@ -257,24 +257,37 @@
 <details><summary>テンプレートの設計と実装</summary>ジム向けの3デザインで、料金や店舗情報などの入力項目を共通化しました。ヘッドレスCMSはサイトのデザインと掲載内容を分けて管理する仕組みです。Next.js側でmicroCMSからデータを取得し、接続前でもサンプルデータで各デザインの表示を確認できます。</details>
 </section>
 <section id="pricing" aria-labelledby="price-heading">
-<b>Pricing</b>
-<h2 id="price-heading">テンプレートの価格</h2>
-<div class="price-layout">
-<div class="prices">
-<div><h3>テンプレート購入</h3><p><strong>30,000</strong> 円</p></div>
-<div><h3>運用代行 <small>任意</small></h3><p>月額 <strong>10,000</strong> 円</p></div>
-</div>
-<figure class="annual">
-  <figcaption>初年度の合計</figcaption>
-  <div class="annual-row">自分で更新する場合 <strong>30,000<span>円</span></strong></div>
-  <div class="track"><span>購入費</span></div>
-  <div class="annual-row">運用を任せる場合 <strong>150,000<span>円</span></strong></div>
-  <div class="track"><span>購入費</span><span>運用代行費 120,000円</span></div>
-  <p>運用代行費は月額10,000円 × 12か月分です。</p>
-</figure>
-</div>
-<p class="cost-note">サーバー・ドメイン・CMSの利用料は含みません。初期設定や公開作業は別途ご相談ください。</p>
-<div class="actions"><a class="purchase" href="#contact" data-topic="テンプレート購入・導入代行">購入・導入について相談する</a><a class="link" href="lp.html">条件付き5万円の制作プランを見る</a></div>
+  <div class="price-summary">
+    <b>Pricing</b>
+    <h2 id="price-heading">テンプレートの価格</h2>
+    <div class="prices">
+      <div><h3>テンプレート購入</h3><p><strong>30,000</strong> 円</p></div>
+      <div><h3>運用代行 <small>任意</small></h3><p>月額 <strong>10,000</strong> 円</p></div>
+    </div>
+    <p class="cost-note">サーバー・ドメイン・CMSの利用料は別途かかります。初期設定や公開作業は別途ご相談ください。</p>
+    <a class="link" href="lp.html">条件付き5万円の制作プランを見る</a>
+  </div>
+  <div class="annual">
+    <fieldset>
+      <legend>初年度の合計</legend>
+      <label class="annual-option">
+        <input type="radio" name="management" value="テンプレート購入・自分で更新" checked>
+        <span class="annual-title">自分で更新する</span>
+        <strong>30,000<span>円</span></strong>
+        <span class="annual-benefit">料金や営業時間をその場で変更。</span>
+        <span class="track"><span>購入費</span></span>
+      </label>
+      <label class="annual-option">
+        <input type="radio" name="management" value="テンプレート購入・運用代行を希望">
+        <span class="annual-title">運用を任せる</span>
+        <strong>150,000<span>円</span></strong>
+        <span class="annual-benefit">更新を任せて、お店の仕事に集中。</span>
+        <span class="track"><span>購入費</span><span>運用代行費 120,000円</span></span>
+      </label>
+    </fieldset>
+    <p>運用代行費の内訳　10,000円 × 12か月</p>
+    <a class="purchase" href="#contact" data-topic="テンプレート購入・導入代行"><span>購入・導入について相談する</span><span aria-hidden="true">→</span></a>
+  </div>
 </section>
 <section id="migration">
 <b>WordPressからの移行</b>
@@ -485,7 +498,11 @@
 <input type="hidden" name="_subject" value="【ポートフォリオ】お問い合わせ">
 <label>お名前<input name="name" autocomplete="name" required></label>
 <label>メールアドレス<input name="email" type="email" autocomplete="email" required></label>
-<label>お問い合わせ種別<select name="type" required><option value="">選択してください</option><option>テンプレート購入・導入代行</option><option>新規サイト制作</option><option>既存サイトの改修・CMS移行</option><option>採用・スカウト</option><option>その他</option></select></label>
+<label>お問い合わせ種別<select name="type" required><option value="">選択してください</option><optgroup label="テンプレート">
+  <option>テンプレート購入・導入代行</option>
+  <option>テンプレート購入・自分で更新</option>
+  <option>テンプレート購入・運用代行を希望</option>
+</optgroup><option>新規サイト制作</option><option>既存サイトの改修・CMS移行</option><option>採用・スカウト</option><option>その他</option></select></label>
 <label id="choice" hidden>ご希望のデザイン<select name="design"><option value="">未定</option><option>STELLA</option><option>NAGI</option><option>FORGE</option></select></label>
 <label>お問い合わせ内容<textarea name="message" rows="5" required></textarea></label>
 <button class="purchase">送信する</button></form></div></section>

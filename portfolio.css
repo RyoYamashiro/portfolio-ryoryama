@@ -1,7 +1,7 @@
 /* 旧ポートフォリオの max-w-6xl / px-6 と同じ左右位置 */
 section[id]{scroll-margin-top:70px}
 :is(#templates,#pricing,#migration){padding:40px max(24px, (100% - 1104px)/2);font-size:14px;line-height:1.9}
-:is(#templates,#pricing,#migration)>b{font:12px 'Courier New',monospace;letter-spacing:.16em;color:#64748b}
+:is(#templates,#pricing,#migration)>b,#pricing .price-summary>b{font:12px 'Courier New',monospace;letter-spacing:.16em;color:#64748b}
 :is(#templates,#pricing,#migration) h2{font-size:clamp(24px,2.6vw,30px);font-weight:600;line-height:1.4;margin:6px 0 16px;text-wrap:balance}
 :is(#templates,#pricing,#migration) h3{font-size:17px;font-weight:600}
 :is(#templates,#pricing,#migration)>p{color:#475569;margin:8px 0}
@@ -12,22 +12,61 @@ section[id]{scroll-margin-top:70px}
 .preview:hover{text-decoration:underline}
 #templates details{border-top:1px solid #e2e8f0;padding-top:12px}
 summary{cursor:pointer;font-weight:500}
-#pricing{background:#f7f5f2;font-variant-numeric:tabular-nums}
-.price-layout{display:grid;grid-template-columns:43% 51%;align-items:center;justify-content:space-between;margin-bottom:16px}
-.prices>div,.annual-row{display:flex;align-items:baseline;justify-content:space-between}
+#pricing{
+  background:#f7f5f2;
+  font-variant-numeric:tabular-nums;
+  display:grid;
+  grid-template-columns:43% 51%;
+  align-items:center;
+  justify-content:space-between;
+}
+.prices>div{display:flex;align-items:baseline;justify-content:space-between}
 .prices>div+div{border-top:1px solid #d5d6d7;padding-top:12px;margin-top:12px}
 .prices small{font-weight:400}
 .prices strong{font-size:clamp(32px,3.6vw,48px);letter-spacing:-.045em;line-height:1.25}
-.annual{background:white;padding:20px 26px;border-radius:16px}
-.annual figcaption{font-size:18px;font-weight:600}
-.annual-row{margin-top:14px;align-items:center;font-weight:500}
-.annual-row strong{font-size:27px;letter-spacing:-.035em;line-height:1.25;white-space:nowrap}
-.annual-row strong span{font-size:14px;margin-left:3px}
-.annual .track{display:grid;grid-template-columns:20% 80%;border-radius:5px;overflow:hidden;background:#f1f3f6;margin:6px 0 10px;font-size:13px;line-height:28px;text-align:center;font-weight:500}
+#pricing .cost-note,.annual p{font-size:13px;line-height:1.7;color:#475569}
+#pricing .cost-note{margin:20px 0 12px}
+.annual{background:white;padding:24px 28px;border-radius:16px;box-shadow:0 4px 22px #25375109}
+.annual legend{font-size:20px;font-weight:600;line-height:1.5;margin-bottom:14px}
+.annual-option{
+  display:grid;
+  grid-template-columns:18px 1fr auto;
+  align-items:center;
+  gap:4px 10px;
+  padding:14px 16px;
+  border:1px solid #d6dbe1;
+  border-radius:10px;
+  cursor:pointer;
+  transition:background-color .18s,border-color .18s;
+}
+.annual-option+.annual-option{margin-top:10px}
+.annual-option:hover{border-color:#76869a}
+.annual-option:has(:checked){background:#f6f8fb;border-color:#25354b;box-shadow:inset 0 0 0 .5px #25354b}
+.annual-option:has(:focus-visible){outline:3px solid #527bb1;outline-offset:2px}
+.annual-option:has(:focus-visible) input{outline:none}
+.annual-option input{accent-color:#25354b;width:18px;height:18px;cursor:pointer}
+.annual-title{font-size:16px;font-weight:600}
+.annual-option strong{font-size:27px;letter-spacing:-.035em;line-height:1.25;white-space:nowrap}
+.annual-option strong span{font-size:14px;margin-left:3px}
+.annual-benefit{grid-column:2/-1;color:#475569;font-size:13px;line-height:1.6}
+.annual .track{
+  grid-column:1/-1;
+  display:grid;
+  grid-template-columns:20% 80%;
+  border-radius:5px;
+  overflow:hidden;
+  background:#e7ebf0;
+  margin-top:6px;
+  font-size:12px;
+  line-height:24px;
+  text-align:center;
+  font-weight:500;
+}
 .track span:first-child{color:white;background:#26354b}
 .track span+span{background:#c7d4e3;color:#15263b}
-.annual p,#pricing .cost-note{font-size:13px;color:#475569}
-.actions{display:flex;gap:14px 24px;align-items:center;flex-wrap:wrap;margin-top:16px}
+.annual p{margin:10px 0 14px}
+.annual .purchase{display:flex;align-items:center;justify-content:center;gap:12px;font-weight:600}
+.annual .purchase span:last-child{font-size:20px;line-height:1}
 .purchase,dialog .btn{display:inline-block;background:#1e293b;color:white;padding:12px 22px;border-radius:8px;font-size:14px}
 .purchase:hover,dialog .btn:hover{background:#334155}
 .link{text-decoration:underline;text-underline-offset:4px}
@@ -45,7 +84,7 @@ dialog .bar button{font-size:28px;line-height:1.2}
 body:has(dialog[open]){overflow:hidden}
 .hero-text>*:nth-child(n){animation-delay:.05s;animation-duration:.5s}
 @media(max-width:960px){
-  .price-layout{grid-template-columns:100%;gap:20px}
+  #pricing{grid-template-columns:100%;gap:18px}
   .preview strong{display:block}
   main>section:first-child svg{opacity:.42}
 }
@@ -57,12 +96,18 @@ body:has(dialog[open]){overflow:hidden}
   .preview{display:grid;grid-template-columns:52% auto;align-items:center;gap:12px;font-size:12px}
   .preview img{margin:0}
   #pricing h3{font-size:14px}
-  .prices small{display:block}
+  .prices small{display:inline}
   .prices strong{font-size:30px}
   .prices>div{align-items:center}
-  .annual{padding:16px;font-size:13px}
-  .annual-row strong{font-size:clamp(19px,5.7vw,24px)}
-  .annual .track{font-size:12px}
+  #pricing .cost-note{margin:12px 0 6px}
+  .annual{padding:16px}
+  .annual legend{font-size:18px;margin-bottom:10px}
+  .annual-option{padding:12px;grid-template-columns:16px 1fr auto;column-gap:6px}
+  .annual-option input{width:16px;height:16px}
+  .annual-title{font-size:14px}
+  .annual-option strong{font-size:clamp(20px,5.6vw,24px)}
+  .annual-benefit{grid-column:1/-1}
+  .annual .purchase{padding:12px 6px;gap:6px}
   #templates h2{font-size:clamp(21px,6.6vw,25px)}
   .shots{display:block}
   .shots img+img{width:min(85%,390px);margin:16px auto}
@@ -87,4 +132,12 @@ body>.grain,body>.scanlines{position:fixed}
 @media(max-width:767px){
   #templates h2 span{display:block}
   .mobile-tools{bottom:18px}
+}
+@media(max-width:359px){
+  .annual{padding:12px}
+  .annual-option{padding:10px}
+  .annual-title{font-size:13px}
+  .annual-option strong{font-size:18px}
+  .annual-option strong span{font-size:12px}
+  .annual .purchase{font-size:13px}
 }
